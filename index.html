@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Générateur de QR Code</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>🔳 Générateur de QR Code</h1>
+    <p class="subtitle">Transformez n'importe quel texte ou URL en QR Code instantanément.</p>
+
+    <div class="card">
+      <div class="input-group">
+        <label for="qr-input">Texte ou URL</label>
+        <textarea id="qr-input" placeholder="https://exemple.com ou votre texte..." rows="3"></textarea>
+      </div>
+
+      <div class="options-row">
+        <div class="option-group">
+          <label for="qr-size">Taille</label>
+          <select id="qr-size">
+            <option value="128">Petite (128px)</option>
+            <option value="200" selected>Moyenne (200px)</option>
+            <option value="300">Grande (300px)</option>
+            <option value="400">Très grande (400px)</option>
+          </select>
+        </div>
+
+        <div class="option-group">
+          <label for="qr-color">Couleur</label>
+          <input type="color" id="qr-color" value="#000000" />
+        </div>
+
+        <div class="option-group">
+          <label for="qr-bg">Fond</label>
+          <input type="color" id="qr-bg" value="#ffffff" />
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button id="generate-btn" class="btn btn-primary">Générer</button>
+        <button id="clear-btn" class="btn btn-secondary">Effacer</button>
+      </div>
+    </div>
+
+    <div class="result" id="result" hidden>
+      <div id="qr-output"></div>
+      <button id="download-btn" class="btn btn-download">⬇ Télécharger le QR Code</button>
+    </div>
+
+    <p class="error" id="error-msg" hidden>Veuillez entrer un texte ou une URL.</p>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
